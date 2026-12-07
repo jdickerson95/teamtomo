@@ -36,7 +36,8 @@ drives teamtomo-workflows or calls the packages directly. -->
 
 1. **Assemble.** Take tilt membership, order, angles and dose order from the mdoc, not
    from file names; ignore movies the mdoc does not list. Cumulative dose for each tilt
-   comes from its position in the acquisition order times the dose per tilt.
+   comes from its position in the acquisition order times the fluence per tilt, which
+   the user gives (the mdoc dose is detector counts; see `movies-to-micrographs`).
 2. **Bin.** `fourier_rescale_2d` to a working pixel size (about 10 Å for alignment).
    Binning to odd sizes is supported, but check centring on one series after any
    package update.

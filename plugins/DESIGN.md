@@ -45,8 +45,11 @@ packages and the apps built on them, on a GPU workstation or an HPC cluster.
 7. **Every step leaves QC output**: a PNG and a JSON summary, so Claude can look at the
    result (power spectrum and CTF fit, alignment residuals, tomogram slices, score
    histograms) before moving on, instead of trusting the exit code.
-8. **Defaults come from the data.** Skills read or fit pixel size, voltage, Cs, dose
-   and so on from the input files; numbers written into a skill are only fallbacks.
+8. **Defaults come from the data.** Skills read or fit pixel size, voltage, Cs and so
+   on from the input files; numbers written into a skill are only fallbacks. The
+   exception is fluence: the dose in mdoc files and the counts in frames are
+   detector-side and undercount the fluence on the sample behind an energy filter, so
+   skills ask the user for it.
 9. **Versions follow TeamTomo releases.** Each `plugin.json` gets `version` set to the
    coordinated TeamTomo release, bumped by `scripts/coordinated_release.sh`, so users
    get skill updates together with the packages the skills were written for. Until the

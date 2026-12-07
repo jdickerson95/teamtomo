@@ -35,8 +35,11 @@ TeamTomo dependencies.
 
 ## Procedure
 
-1. **Metadata.** Read pixel size, voltage, frames per movie and dose per frame from the
-   movie headers and mdoc. Ask only for what is missing.
+1. **Metadata.** Read pixel size, voltage and frames per movie from the movie headers
+   and mdoc. **Ask the user for the fluence on the sample** (e⁻/Å² per movie, or per tilt
+   for tomography) and divide it by the frame count for the dose per frame. Do not
+   take it from the mdoc dose or dose rate, or from the counts in the frames (see
+   General rules).
 2. **Corrupt files.** Decode every frame (every TIFF strip) of every movie before the
    run. Damaged compressed strips can leave the file size unchanged, and some readers
    skip them silently.
@@ -78,6 +81,14 @@ TeamTomo dependencies.
 
 ## General rules
 
+- **Recorded dose is detector counts, not fluence on the sample.** The mdoc's dose
+  and dose-rate fields and the counts in the movie frames measure electrons that
+  reached the detector. With an energy filter, the slit removes inelastically
+  scattered electrons, so the recorded value undercounts the fluence, and by more for
+  thicker specimens; coincidence loss lowers counts further. Dose weighting needs the
+  fluence on the sample, so ask the user for it (from their beam calibration or
+  nominal exposure setting). If they only have the mdoc value, say it is a lower bound
+  and record which number was used.
 - If the fixed-pattern score barely changes between gain orientations, the movie count
   is too low; add movies rather than picking the marginal winner.
 - Trajectories that are exactly zero for a whole movie mean the alignment did not run

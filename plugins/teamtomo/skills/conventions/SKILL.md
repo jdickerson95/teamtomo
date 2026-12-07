@@ -51,7 +51,9 @@ that calls TeamTomo against this list before trusting its output.
 
 ## Units elsewhere
 
-Pixel sizes and distances in Å, dose in e⁻/Å², B-factors in Å². `fftfreq_grid` returns
+Pixel sizes and distances in Å, dose in e⁻/Å², B-factors in Å². "Dose" in TeamTomo
+functions means fluence on the sample; the dose recorded in mdoc files or counted in
+frames is what reached the detector and is lower behind an energy filter. `fftfreq_grid` returns
 frequencies in cycles per sample (Nyquist is 0.5), or in 1/Å when `spacing` is the pixel
 size in Å. Its `norm=True` means the magnitude of each frequency vector, not a
 normalisation.

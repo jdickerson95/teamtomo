@@ -54,6 +54,8 @@ Sections, in this order:
   time). Partition, account and GPU requests are added at submission from the config.
 - Exit codes are honest: a failed step fails the job.
 - Microscope parameters come from the data (or a flag), never a literal in a script.
+  Fluence on the sample is the exception: ask the user, because recorded dose and
+  counts are measured at the detector.
 
 ## Scripts
 
