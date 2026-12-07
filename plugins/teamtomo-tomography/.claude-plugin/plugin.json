@@ -1,0 +1,19 @@
+{
+  "name": "teamtomo-tomography",
+  "description": "Turn tilt series into tomograms with TeamTomo: tilt-series alignment, CTF and reconstruction",
+  "author": {
+    "name": "TeamTomo Developers"
+  },
+  "homepage": "https://github.com/teamtomo/teamtomo",
+  "repository": "https://github.com/teamtomo/teamtomo",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "cryo-et",
+    "tomography",
+    "tilt-series",
+    "reconstruction"
+  ],
+  "dependencies": [
+    "teamtomo"
+  ]
+}

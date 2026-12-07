@@ -1,0 +1,32 @@
+{
+  "name": "teamtomo",
+  "description": "Claude Code plugins for processing cryo-EM and cryo-ET data with TeamTomo",
+  "owner": { "name": "TeamTomo Developers" },
+  "plugins": [
+    {
+      "name": "teamtomo",
+      "source": "./plugins/teamtomo",
+      "description": "Environment check, shared config and TeamTomo conventions; required by the other plugins"
+    },
+    {
+      "name": "teamtomo-preprocessing",
+      "source": "./plugins/teamtomo-preprocessing",
+      "description": "Movies to motion-corrected micrographs or tilts, with CTF estimation"
+    },
+    {
+      "name": "teamtomo-tomography",
+      "source": "./plugins/teamtomo-tomography",
+      "description": "Tilt series to tomograms: alignment, CTF, reconstruction"
+    },
+    {
+      "name": "teamtomo-2dtm",
+      "source": "./plugins/teamtomo-2dtm",
+      "description": "2D template matching: simulate a template, search, refine"
+    },
+    {
+      "name": "teamtomo-maps",
+      "source": "./plugins/teamtomo-maps",
+      "description": "Map validation: FSC, local resolution, fit-in-map"
+    }
+  ]
+}

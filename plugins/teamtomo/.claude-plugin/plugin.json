@@ -1,0 +1,16 @@
+{
+  "name": "teamtomo",
+  "description": "Check your environment, write the shared TeamTomo config for a workstation or Slurm cluster, and apply TeamTomo's Fourier, rotation, CTF and unit conventions",
+  "author": {
+    "name": "TeamTomo Developers"
+  },
+  "homepage": "https://github.com/teamtomo/teamtomo",
+  "repository": "https://github.com/teamtomo/teamtomo",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "cryo-em",
+    "cryo-et",
+    "teamtomo",
+    "pytorch"
+  ]
+}

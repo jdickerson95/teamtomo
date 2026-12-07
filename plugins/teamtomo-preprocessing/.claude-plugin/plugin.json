@@ -1,0 +1,19 @@
+{
+  "name": "teamtomo-preprocessing",
+  "description": "Process movies into motion-corrected micrographs or tilt images and estimate the CTF with TeamTomo",
+  "author": {
+    "name": "TeamTomo Developers"
+  },
+  "homepage": "https://github.com/teamtomo/teamtomo",
+  "repository": "https://github.com/teamtomo/teamtomo",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "cryo-em",
+    "cryo-et",
+    "motion-correction",
+    "ctf"
+  ],
+  "dependencies": [
+    "teamtomo"
+  ]
+}

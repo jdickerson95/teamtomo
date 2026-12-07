@@ -113,3 +113,6 @@ packages/primitives/torch-fourier-slice/examples/*.gif
 notes/*.local.md
 
 lightning_logs/
+
+# Claude Code plugin eval results
+plugins/*/evals/results/

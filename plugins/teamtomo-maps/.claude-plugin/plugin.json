@@ -1,0 +1,19 @@
+{
+  "name": "teamtomo-maps",
+  "description": "Validate cryo-EM maps with TeamTomo: FSC, local resolution and fitting one map into another",
+  "author": {
+    "name": "TeamTomo Developers"
+  },
+  "homepage": "https://github.com/teamtomo/teamtomo",
+  "repository": "https://github.com/teamtomo/teamtomo",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "cryo-em",
+    "fsc",
+    "local-resolution",
+    "fit-in-map"
+  ],
+  "dependencies": [
+    "teamtomo"
+  ]
+}
