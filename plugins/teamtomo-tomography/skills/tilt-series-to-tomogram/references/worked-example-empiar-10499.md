@@ -17,3 +17,8 @@ Dataset: see `ctf-estimation`'s worked example (300 kV, 1.7005 Å/px, 41 tilts �
   mistracked high tilt in the independent alignment.
 - **Downstream**: subtomogram averages from TeamTomo alignments matched those from an
   independent pipeline to within run-to-run variation.
+- **teamtomo-workflows** was validated on one series of this dataset (00254): its
+  reconstruction from an existing alignment correlated at 0.995 with an independent
+  reconstruction of the same alignment, and its alignment from scratch reached a
+  gold-bead reprojection error of about 1 px, with the tilt axis within 0.2° of an
+  independent fiducial alignment and defocus within 0.02 µm.

@@ -31,7 +31,9 @@ packages and the apps built on them, on a GPU workstation or an HPC cluster.
    ["teamtomo"]` in `plugin.json`), so installing any workflow plugin also installs
    `setup` and `conventions`.
 5. **Two layers.** Where an app already does the job, the workflow skill drives the
-   app. Otherwise the skill writes short scripts against the packages, with the
+   app: `tilt-series-to-tomogram` drives
+   [teamtomo-workflows](https://github.com/jtcarrion/teamtomo-workflows), which runs
+   TeamTomo packages from a config file with resume and per-series provenance. Otherwise the skill writes short scripts against the packages, with the
    `conventions` skill loaded. Scripts shipped in a skill are glue: once one grows
    real logic it moves into a package or app. File-format helpers (MRC, STAR, mdoc,
    alignment files) that grow past a few functions belong in `packages/io/`, since
@@ -101,12 +103,22 @@ From the Claude Code docs (plugins, marketplaces, skills, plugin evals), checked
 - Python environment for skill scripts: the interpreter recorded by `setup` (current
   plan), or per-script dependencies (PEP 723) run with `uv run`. The second needs a way
   to choose the CUDA build of torch.
-- Which apps each workflow drives, and the minimum package versions for each.
+- Which apps the other workflows drive, and the minimum package versions for each.
+- teamtomo-workflows: should it move into the teamtomo org or become an app in the
+  monorepo? It pins TeamTomo to git commits (from before the torch-ctf sign flip) plus a
+  fork of torch-tilt-series until teamtomo#159 merges; after v0.7 it could pin
+  releases, and its CTF code must follow the new sign. Candidate contributions back: a
+  fiducial-tracking arm, the linear defocus model and an automatic hand decision from
+  the defocus gradient, mdoc-driven assembly, and fluence entered by the user.
+- cryoet-claude-skills already has a skill wrapping teamtomo-workflows (GPU sharding,
+  status, provenance); align or merge with it so there are not two TeamTomo
+  tomography skills.
 - Simulation needs an acquisition layer (tilt scheme, cumulative dose, ice thickness
   separate from the box, output writers for MRC/mdoc and ground truth). Should that be a
   driver in torch-simulate-image or an app, rather than skill scripts?
-- Reconstruction with torch-reconstruct-tomogram has not been validated on the worked
-  example yet; the EMPIAR-10499 run reconstructed with another program.
+- Reconstruction with torch-reconstruct-tomogram is validated by teamtomo-workflows on
+  one EMPIAR-10499 series only; the full-dataset run reconstructed with another
+  program.
 - CI wiring: a `plugin validate` step in `ci.yml`, and a manual or label-triggered eval
   workflow.
 - Skills for developing the monorepo itself (Fourier conventions, releases, adding a
@@ -119,3 +131,5 @@ From the Claude Code docs (plugins, marketplaces, skills, plugin evals), checked
 patterns used here: hand-off tables in each SKILL.md, lessons written as general rules,
 `claude plugin eval` cases that need no cluster data, a per-user config file, and a
 project record for resuming work in a new session.
+[teamtomo-workflows](https://github.com/jtcarrion/teamtomo-workflows) is the model for
+per-run provenance (`run.json`) and resumable batch runs.

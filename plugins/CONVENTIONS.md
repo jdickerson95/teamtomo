@@ -68,10 +68,14 @@ Sections, in this order:
 - Shared helpers live in one place in the core plugin and are symlinked into other
   plugins. Never use `../` paths that leave the plugin folder.
 
-## QC output
+## QC output and provenance
 
-Each step writes `<output>/qc/<step>.png` and `<output>/qc/<step>.json`. The SKILL.md
-says what a good result looks like in each, and Claude reads both before going on.
+- Each step writes `<output>/qc/<step>.png` and `<output>/qc/<step>.json`. The SKILL.md
+  says what a good result looks like in each, and Claude reads both before going on.
+- Each unit of work (a movie, a series) writes a `run.json` with the merged config,
+  package versions, device, timings, results and status, as teamtomo-workflows does.
+  A re-run skips units whose `run.json` says finished; failures are logged and the run
+  carries on.
 
 ## Knowledge
 

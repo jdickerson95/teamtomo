@@ -58,6 +58,10 @@ gpu_request = ""     # the option this site uses to request one GPU
 
 [paths]
 scratch = ""         # fast local or job scratch space
+
+[apps]               # optional apps the workflow skills drive
+teamtomo_workflows = ""          # checkout of teamtomo-workflows
+teamtomo_workflows_python = ""   # its own environment (it pins TeamTomo commits)
 ```
 
 ## General rules
