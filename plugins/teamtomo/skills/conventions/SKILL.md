@@ -38,12 +38,16 @@ that calls TeamTomo against this list before trusting its output.
 
 - Units: defocus in µm, positive is underfocus; voltage in kV; spherical aberration in
   mm; amplitude contrast as a fraction in [0, 1]; phase shift and astigmatism angle in
-  degrees (angle 0 puts `defocus_u` along y); pixel size in Å per pixel.
+  degrees; pixel size in Å per pixel.
+- Astigmatism angle 0 puts `defocus_u` along x (older docstrings said y; check the
+  installed version). Where a TeamTomo function or result has a single `astigmatism`
+  value, it is half the difference, (u − v) / 2. Some file formats store u − v.
 - Sign: positive electrostatic potential multiplied by the CTF at underfocus gives a
   dark image, as in a raw micrograph. Data or code that assumes contrast-inverted
   images uses the opposite sign.
-- The sign changed in torch-ctf 0.6.0. Mixing packages or results made before and after
-  that release inverts templates; check `torch-ctf` versions match across tools.
+- The sign flipped after torch-ctf 0.6.0 (the change first ships in 0.7). 0.6.x and 0.7
+  give opposite signs, so mixing them inverts templates and CTF corrections. Check
+  that every tool in an environment uses the same `torch-ctf`.
 
 ## Units elsewhere
 

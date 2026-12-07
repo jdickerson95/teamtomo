@@ -18,10 +18,11 @@ packages and the apps built on them, on a GPU workstation or an HPC cluster.
    | plugin | skills (planned) | built on |
    |---|---|---|
    | `teamtomo` (core) | `setup`, `conventions` | environment check, shared config, TeamTomo conventions |
-   | `teamtomo-preprocessing` | `movies-to-micrographs` | motion correction, CTF estimation |
+   | `teamtomo-preprocessing` | `movies-to-micrographs`, `ctf-estimation` | gain and defects, motion correction, dose weighting, CTF estimation |
    | `teamtomo-tomography` | `tilt-series-to-tomogram` | tilt-series alignment, CTF, reconstruction |
    | `teamtomo-2dtm` | `template-matching-2d` | template simulation, 2D template matching, refinement |
    | `teamtomo-maps` | `validate-map` | FSC, local resolution, fit-in-map |
+   | `teamtomo-simulation` | `simulate-volume`, `simulate-images` | potential maps from atomic models (with solvent); micrographs, movies and tilt series |
 
 3. **Skills are organised by workflow, not by package.** A skill is named for what the
    user wants done. Knowledge about individual packages lives in the core plugin's
@@ -79,6 +80,15 @@ From the Claude Code docs (plugins, marketplaces, skills, plugin evals), checked
 - Keep SKILL.md under 500 lines; `description` plus `when_to_use` is truncated at 1,536
   characters in the skill listing.
 
+## Where the content comes from
+
+- The preprocessing and tomography skills draw on processing the public dataset
+  EMPIAR-10499 end to end with TeamTomo (motion correction, CTF estimation, tilt-axis
+  refinement, coarse and fine alignment), checked against an independent pipeline. The
+  settings and QC rules from that run are written as starting points, not fixed values.
+- The simulation skills follow the example notebooks in torch-simulate-image
+  (teamtomo#131).
+
 ## Open questions
 
 - Can a skill reliably invoke a skill from another plugin (e.g. `conventions` from a
@@ -89,6 +99,11 @@ From the Claude Code docs (plugins, marketplaces, skills, plugin evals), checked
   plan), or per-script dependencies (PEP 723) run with `uv run`. The second needs a way
   to choose the CUDA build of torch.
 - Which apps each workflow drives, and the minimum package versions for each.
+- Simulation needs an acquisition layer (tilt scheme, cumulative dose, ice thickness
+  separate from the box, output writers for MRC/mdoc and ground truth). Should that be a
+  driver in torch-simulate-image or an app, rather than skill scripts?
+- Reconstruction with torch-reconstruct-tomogram has not been validated on the worked
+  example yet; the EMPIAR-10499 run reconstructed with another program.
 - CI wiring: a `plugin validate` step in `ci.yml`, and a manual or label-triggered eval
   workflow.
 - Skills for developing the monorepo itself (Fourier conventions, releases, adding a

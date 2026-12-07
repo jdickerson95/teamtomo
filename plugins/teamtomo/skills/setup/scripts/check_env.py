@@ -23,8 +23,11 @@ from pathlib import Path
 WORKFLOWS = {
     "movies-to-micrographs": [
         "torch-motion-correction",
-        "torch-ctf-estimation",
         "torch-fourier-filter",
+    ],
+    "ctf-estimation": [
+        "torch-ctf-estimation",
+        "torch-ctf",
     ],
     "tilt-series-to-tomogram": [
         "torch-tiltxcorr",
@@ -45,6 +48,17 @@ WORKFLOWS = {
         "torch-fourier-shell-correlation",
         "torch-local-resolution",
         "torch-fit-in-map",
+    ],
+    "simulate-volume": [
+        "torch-calculate-electrostatic-potential",
+        "torch-structure-manipulation",
+        "mmdf",
+    ],
+    "simulate-images": [
+        "torch-simulate-image",
+        "torch-scattering",
+        "torch-ctf",
+        "torch-transform-image",
     ],
 }
 

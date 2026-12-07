@@ -1,0 +1,19 @@
+{
+  "name": "teamtomo-simulation",
+  "description": "Simulate cryo-EM and cryo-ET data with TeamTomo: electrostatic potential maps from atomic models (with solvent), and micrographs, movies and tilt series with CTF, dose, detector and noise",
+  "author": {
+    "name": "TeamTomo Developers"
+  },
+  "homepage": "https://github.com/teamtomo/teamtomo",
+  "repository": "https://github.com/teamtomo/teamtomo",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "cryo-em",
+    "cryo-et",
+    "simulation",
+    "electrostatic-potential"
+  ],
+  "dependencies": [
+    "teamtomo"
+  ]
+}

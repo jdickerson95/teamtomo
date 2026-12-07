@@ -23,14 +23,14 @@ apps it drives (ttsim3d for simulation, Leopard-EM for search and refinement). -
 |---|---|---|---|
 | atomic model | `<data>/<model>.{pdb,cif}` | consumed | user |
 | micrographs | `movies-to-micrographs` output | consumed | `movies-to-micrographs` |
-| CTF parameters | `movies-to-micrographs` output | consumed | `movies-to-micrographs` |
-| template | `<out>/template/<model>_<pixel size>Apx.mrc` | produced | this skill |
+| CTF parameters | `ctf-estimation` output | consumed | `ctf-estimation` |
+| template | `simulate-volume` output | consumed | `simulate-volume` |
 | detections | `<out>/detections/<micrograph>.csv` | produced | user |
 | QC | `<out>/qc/<step>.{png,json}` | produced | this skill |
 
 ## Procedure (outline)
 
-1. Simulate the template at the micrographs' pixel size and voltage
+1. Simulate the template at the micrographs' pixel size with `simulate-volume`
    (torch-calculate-electrostatic-potential or an app built on it).
 2. Search each micrograph over orientations and defocus (torch-2dtm or an app built on
    it).

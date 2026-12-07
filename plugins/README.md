@@ -8,10 +8,11 @@ workstation or an HPC cluster.
 | plugin | what it does |
 |---|---|
 | `teamtomo` | **Start here.** Checks your environment, writes your config, and explains TeamTomo conventions. Installed automatically with any other plugin. |
-| `teamtomo-preprocessing` | Movies to motion-corrected micrographs or tilts, with CTF estimation |
+| `teamtomo-preprocessing` | Movies to motion-corrected, dose-weighted micrographs or tilts, and CTF estimation |
 | `teamtomo-tomography` | Tilt series to tomograms: alignment, CTF, reconstruction |
 | `teamtomo-2dtm` | 2D template matching: simulate a template, search, refine |
 | `teamtomo-maps` | Map validation: FSC, local resolution, fit-in-map |
+| `teamtomo-simulation` | Simulation: potential maps from atomic models, and micrographs, movies and tilt series |
 
 ## Install
 
